@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Celar Marketing Lab — Navigate Your Growth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --void: #02030a;
+    --deep: #060b1a;
+    --nebula: #0d1f3c;
+    --star: #e8f4ff;
+    --dim: #7a9cc4;
+    --orbit1: #00d4ff;
+    --orbit2: #a855f7;
+    --orbit3: #f59e0b;
+    --glow1: rgba(0,212,255,0.15);
+    --glow2: rgba(168,85,247,0.15);
+    --glow3: rgba(245,158,11,0.15);
+    --accent: #00d4ff;
+    --text: #c8dff5;
+    --muted: #4a6a8a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--void);
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ── STARS ── */
+  #starfield {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--d,3s) ease-in-out infinite alternate;
+  }
+  @keyframes twinkle {
+    from { opacity: var(--min, 0.2); transform: scale(1); }
+    to   { opacity: var(--max, 0.9); transform: scale(1.3); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 5vw;
+    background: linear-gradient(to bottom, rgba(2,3,10,0.95), transparent);
+    backdrop-filter: blur(4px);
+  }
+  .logo {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: clamp(14px, 2vw, 18px);
+    letter-spacing: 0.15em;
+    color: var(--orbit1);
+    text-shadow: 0 0 20px var(--orbit1);
+    text-decoration: none;
+  }
+  .logo span { color: var(--star); }
+  .nav-cta {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--void);
+    background: var(--orbit1);
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    display: inline-block;
+  }
+  .nav-cta:hover {
+    background: var(--star);
+    box-shadow: 0 0 25px var(--orbit1);
+    transform: translateY(-1px);
+  }
+
+  /* ── SECTIONS ── */
+  section { position: relative; z-index: 1; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 5vw 80px;
+    position: relative;
+  }
+  .hero-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.4em;
+    color: var(--orbit1);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.3s ease forwards;
+    text-transform: uppercase;
+  }
+  .hero-h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(30px, 7vw, 80px);
+    font-weight: 900;
+    line-height: 1.08;
+    color: var(--star);
+    max-width: 900px;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.5s ease forwards;
+    text-shadow: 0 0 60px rgba(0,212,255,0.3);
+  }
+  .hero-h1 em {
+    font-style: normal;
+    color: var(--orbit1);
+    text-shadow: 0 0 40px var(--orbit1), 0 0 80px rgba(0,212,255,0.4);
+  }
+  .hero-sub {
+    margin-top: 28px;
+    font-size: clamp(15px, 2.5vw, 20px);
+    font-weight: 300;
+    color: var(--dim);
+    max-width: 600px;
+    line-height: 1.65;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.7s ease forwards;
+  }
+  .hero-btns {
+    margin-top: 48px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.9s ease forwards;
+  }
+  .btn-primary {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--void);
+    background: var(--orbit1);
+    border: none;
+    padding: 16px 36px;
+    cursor: pointer;
+    text-decoration: none;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    background: white;
+    box-shadow: 0 0 40px var(--orbit1);
+    transform: translateY(-2px);
+  }
+  .btn-ghost {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: var(--orbit1);
+    background: transparent;
+    border: 1px solid rgba(0,212,255,0.4);
+    padding: 16px 36px;
+    cursor: pointer;
+    text-decoration: none;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-ghost:hover {
+    background: rgba(0,212,255,0.1);
+    border-color: var(--orbit1);
+    box-shadow: 0 0 30px rgba(0,212,255,0.2);
+  }
+
+  /* scroll indicator */
+  .scroll-hint {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0;
+    animation: fadeUp 1s 1.5s ease forwards;
+  }
+  .scroll-hint span {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--orbit1), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(0.7); }
+  }
+
+  /* ── PROBLEM SECTION ── */
+  #problem {
+    padding: 100px 5vw;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-eyebrow {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .section-h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(24px, 5vw, 52px);
+    font-weight: 700;
+    color: var(--star);
+    line-height: 1.15;
+    margin-bottom: 32px;
+  }
+  .section-h2 em {
+    font-style: normal;
+    color: var(--orbit2);
+    text-shadow: 0 0 30px var(--orbit2);
+  }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .problem-card {
+    background: linear-gradient(135deg, rgba(13,31,60,0.6), rgba(6,11,26,0.8));
+    border: 1px solid rgba(168,85,247,0.2);
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+  }
+  .problem-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--orbit2);
+    box-shadow: 0 0 15px var(--orbit2);
+  }
+  .problem-card:hover {
+    border-color: rgba(168,85,247,0.5);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 60px rgba(168,85,247,0.1);
+  }
+  .problem-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .problem-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--star);
+    margin-bottom: 12px;
+  }
+  .problem-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--dim);
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    padding: 100px 5vw;
+    position: relative;
+  }
+  .about-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  @media (max-width: 768px) {
+    .about-inner { grid-template-columns: 1fr; gap: 40px; }
+  }
+  .about-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 320px;
+  }
+  .orbit-preview {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid;
+    animation: spinOrbit var(--s, 20s) linear infinite;
+  }
+  @keyframes spinOrbit {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  .orbit-preview:nth-child(1) {
+    width: 160px; height: 160px;
+    border-color: rgba(0,212,255,0.4);
+    --s: 12s;
+  }
+  .orbit-preview:nth-child(2) {
+    width: 240px; height: 240px;
+    border-color: rgba(168,85,247,0.3);
+    --s: 20s;
+    animation-direction: reverse;
+  }
+  .orbit-preview:nth-child(3) {
+    width: 320px; height: 320px;
+    border-color: rgba(245,158,11,0.25);
+    --s: 32s;
+  }
+  .orbit-dot {
+    position: absolute;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    top: -4px;
+    left: calc(50% - 4px);
+  }
+  .orbit-preview:nth-child(1) .orbit-dot { background: var(--orbit1); box-shadow: 0 0 10px var(--orbit1); }
+  .orbit-preview:nth-child(2) .orbit-dot { background: var(--orbit2); box-shadow: 0 0 10px var(--orbit2); }
+  .orbit-preview:nth-child(3) .orbit-dot { background: var(--orbit3); box-shadow: 0 0 10px var(--orbit3); }
+  .orbit-center {
+    position: absolute;
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,255,0.4), rgba(0,212,255,0.05));
+    border: 1px solid rgba(0,212,255,0.6);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 8px;
+    letter-spacing: 0.1em;
+    color: var(--orbit1);
+    z-index: 2;
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 20px rgba(0,212,255,0.3); }
+    50% { box-shadow: 0 0 50px rgba(0,212,255,0.6), 0 0 100px rgba(0,212,255,0.2); }
+  }
+
+  .about-text p {
+    font-size: clamp(14px, 1.8vw, 17px);
+    line-height: 1.8;
+    color: var(--dim);
+    margin-bottom: 20px;
+  }
+  .about-text p strong {
+    color: var(--star);
+    font-weight: 600;
+  }
+  .stat-row {
+    display: flex;
+    gap: 32px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .stat-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 700;
+    color: var(--orbit1);
+    text-shadow: 0 0 20px var(--orbit1);
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 5vw;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(0,212,255,0.2), transparent);
+  }
+
+  /* ── ORBIT SYSTEM ── */
+  #orbits {
+    padding: 100px 5vw;
+    position: relative;
+  }
+  .orbits-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 80px;
+  }
+  .orbits-header p {
+    font-size: clamp(15px, 2vw, 18px);
+    color: var(--dim);
+    line-height: 1.7;
+    margin-top: 20px;
+  }
+
+  /* orbit tier */
+  .orbit-tier {
+    max-width: 1100px;
+    margin: 0 auto 80px;
+    position: relative;
+  }
+  .orbit-tier-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+  }
+  .orbit-badge {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    padding: 8px 20px;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    white-space: nowrap;
+  }
+  .orbit-1 .orbit-badge { background: rgba(0,212,255,0.15); color: var(--orbit1); border: 1px solid rgba(0,212,255,0.4); }
+  .orbit-2 .orbit-badge { background: rgba(168,85,247,0.15); color: var(--orbit2); border: 1px solid rgba(168,85,247,0.4); }
+  .orbit-3 .orbit-badge { background: rgba(245,158,11,0.15); color: var(--orbit3); border: 1px solid rgba(245,158,11,0.4); }
+
+  .orbit-tier-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(16px, 3vw, 24px);
+    font-weight: 700;
+    color: var(--star);
+  }
+  .orbit-tier-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+    flex-basis: 100%;
+    padding-left: 0;
+  }
+
+  .orbit-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .product-card {
+    background: linear-gradient(135deg, rgba(13,31,60,0.5), rgba(2,3,10,0.9));
+    border: 1px solid;
+    padding: 32px 28px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .orbit-1 .product-card { border-color: rgba(0,212,255,0.2); }
+  .orbit-2 .product-card { border-color: rgba(168,85,247,0.2); }
+  .orbit-3 .product-card { border-color: rgba(245,158,11,0.2); }
+
+  .orbit-1 .product-card::after {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at top left, rgba(0,212,255,0.05), transparent 60%);
+    pointer-events: none;
+  }
+  .orbit-2 .product-card::after {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at top left, rgba(168,85,247,0.07), transparent 60%);
+    pointer-events: none;
+  }
+  .orbit-3 .product-card::after {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at top left, rgba(245,158,11,0.06), transparent 60%);
+    pointer-events: none;
+  }
+
+  .orbit-1 .product-card:hover { border-color: rgba(0,212,255,0.6); box-shadow: 0 0 40px rgba(0,212,255,0.12), inset 0 1px 0 rgba(0,212,255,0.1); transform: translateY(-6px); }
+  .orbit-2 .product-card:hover { border-color: rgba(168,85,247,0.6); box-shadow: 0 0 40px rgba(168,85,247,0.15), inset 0 1px 0 rgba(168,85,247,0.1); transform: translateY(-6px); }
+  .orbit-3 .product-card:hover { border-color: rgba(245,158,11,0.6); box-shadow: 0 0 40px rgba(245,158,11,0.12), inset 0 1px 0 rgba(245,158,11,0.1); transform: translateY(-6px); }
+
+  .card-tag {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    display: inline-block;
+    align-self: flex-start;
+  }
+  .orbit-1 .card-tag { background: rgba(0,212,255,0.12); color: var(--orbit1); }
+  .orbit-2 .card-tag { background: rgba(168,85,247,0.12); color: var(--orbit2); }
+  .orbit-3 .card-tag { background: rgba(245,158,11,0.12); color: var(--orbit3); }
+
+  .card-icon { font-size: 32px; }
+
+  .product-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(13px, 1.8vw, 16px);
+    font-weight: 600;
+    color: var(--star);
+    line-height: 1.3;
+  }
+  .product-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--dim);
+    flex: 1;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .price {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+  }
+  .orbit-1 .price { color: var(--orbit1); }
+  .orbit-2 .price { color: var(--orbit2); }
+  .orbit-3 .price { color: var(--orbit3); }
+
+  .card-cta {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: gap 0.3s;
+  }
+  .orbit-1 .card-cta { color: var(--orbit1); }
+  .orbit-2 .card-cta { color: var(--orbit2); }
+  .orbit-3 .card-cta { color: var(--orbit3); }
+  .product-card:hover .card-cta { gap: 14px; }
+
+  /* orbit connector */
+  .orbit-connector {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: -20px auto 60px;
+    padding: 0 5vw;
+    max-width: 200px;
+  }
+  .connector-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.15), transparent);
+  }
+  .connector-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--muted);
+    box-shadow: 0 0 8px var(--muted);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  /* ── FREE CALL ── */
+  #free-call {
+    padding: 80px 5vw 120px;
+    position: relative;
+  }
+  .cta-box {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    background: linear-gradient(135deg, rgba(0,212,255,0.05), rgba(168,85,247,0.05));
+    border: 1px solid rgba(0,212,255,0.2);
+    padding: 64px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-box::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(135deg, rgba(0,212,255,0.3), rgba(168,85,247,0.3), rgba(245,158,11,0.2));
+    z-index: -1;
+    filter: blur(20px);
+    opacity: 0.3;
+  }
+  .cta-box .section-eyebrow { margin-bottom: 20px; }
+  .cta-box h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(22px, 4vw, 38px);
+    font-weight: 700;
+    color: var(--star);
+    margin-bottom: 20px;
+    line-height: 1.2;
+  }
+  .cta-box h2 span {
+    color: var(--orbit1);
+    text-shadow: 0 0 30px var(--orbit1);
+  }
+  .cta-box p {
+    font-size: clamp(14px, 2vw, 17px);
+    color: var(--dim);
+    line-height: 1.7;
+    max-width: 500px;
+    margin: 0 auto 40px;
+  }
+  .cta-free-tag {
+    display: inline-block;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--orbit3);
+    border: 1px solid rgba(245,158,11,0.4);
+    padding: 6px 16px;
+    margin-bottom: 24px;
+    background: rgba(245,158,11,0.08);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 48px 5vw 40px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  footer p {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .footer-contact {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .footer-contact a {
+    font-size: 13px;
+    color: var(--dim);
+    text-decoration: none;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .footer-contact a:hover { color: var(--orbit1); }
+
+  /* nebula blobs */
+  .nebula-blob {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+  .nb1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(0,212,255,0.06), transparent); top: -200px; left: -200px; }
+  .nb2 { width: 500px; height: 500px; background: radial-gradient(circle, rgba(168,85,247,0.07), transparent); bottom: 20%; right: -150px; }
+  .nb3 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(245,158,11,0.05), transparent); top: 60%; left: 10%; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* scroll-reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 600px) {
+    .cta-box { padding: 40px 24px; }
+    .orbit-tier-header { gap: 12px; }
+    .problem-grid { grid-template-columns: 1fr; }
+    .orbit-cards { grid-template-columns: 1fr; }
+    .about-visual { height: 240px; }
+    .orbit-preview:nth-child(3) { width: 220px; height: 220px; }
+    nav { padding: 14px 4vw; }
+    .footer-contact { flex-direction: column; gap: 12px; }
+  }
+
+  /* WhatsApp floating badge */
+  .wa-float {
+    position: fixed;
+    bottom: 28px;
+    right: 24px;
+    z-index: 200;
+    background: #25D366;
+    border-radius: 50%;
+    width: 54px; height: 54px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 24px rgba(37,211,102,0.4);
+    text-decoration: none;
+    font-size: 26px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .wa-float:hover { transform: scale(1.1); box-shadow: 0 6px 36px rgba(37,211,102,0.6); }
+</style>
+</head>
+<body>
+
+<!-- nebula atmosphere -->
+<div class="nebula-blob nb1"></div>
+<div class="nebula-blob nb2"></div>
+<div class="nebula-blob nb3"></div>
+
+<!-- starfield -->
+<div id="starfield"></div>
+
+<!-- WhatsApp -->
+<a class="wa-float" href="https://wa.me/31629475620" target="_blank" title="Message on WhatsApp">💬</a>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#"><span>CELAR</span> MARKETING LAB</a>
+  <a class="nav-cta" href="https://calendly.com/kseniia-kklsh/30min?month=2026-05&date=2026-06-04" target="_blank">BOOK FREE CALL</a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <p class="hero-label">↯ Marketing That Hits Orbit</p>
+  <h1 class="hero-h1">
+    Your Marketing Feels Like<br>It's Drifting in <em>Empty Space?</em>
+  </h1>
+  <p class="hero-sub">
+    You're posting, running ads, updating the website — but nothing sticks. No clarity, no traction, no system. Just noise.
+  </p>
+  <div class="hero-btns">
+    <a class="btn-primary" href="#orbits">EXPLORE SOLUTIONS</a>
+    <a class="btn-ghost" href="#about">WHO WE ARE</a>
+  </div>
+  <div class="scroll-hint">
+    <span>SCROLL TO EXPLORE</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══ PROBLEM ══ -->
+<section id="problem">
+  <p class="section-eyebrow">↯ Signal Lost</p>
+  <h2 class="section-h2">Sound Familiar?</h2>
+  <div class="problem-grid">
+    <div class="problem-card reveal">
+      <span class="problem-icon">🌀</span>
+      <h3>No Clear Strategy</h3>
+      <p>You're doing "marketing" — but without a real framework, every action is a guess. Budgets burn, results stay flat.</p>
+    </div>
+    <div class="problem-card reveal">
+      <span class="problem-icon">📡</span>
+      <h3>Website Doesn't Convert</h3>
+      <p>Visitors land. Visitors leave. Your online presence isn't doing the selling for you — and you're not sure why.</p>
+    </div>
+    <div class="problem-card reveal">
+      <span class="problem-icon">🔭</span>
+      <h3>Invisible Online</h3>
+      <p>No one finds you on Google. Content goes unnoticed. You're great at what you do — but the market doesn't know you exist.</p>
+    </div>
+    <div class="problem-card reveal">
+      <span class="problem-icon">⚡</span>
+      <h3>Overwhelmed by Complexity</h3>
+      <p>Too many tools, channels, and conflicting advice. You need someone to cut through the chaos and give you a clear path.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-visual">
+      <div class="orbit-preview"><div class="orbit-dot"></div></div>
+      <div class="orbit-preview"><div class="orbit-dot"></div></div>
+      <div class="orbit-preview"><div class="orbit-dot"></div></div>
+      <div class="orbit-center">CELAR</div>
+    </div>
+    <div class="about-text reveal">
+      <p class="section-eyebrow">↯ Mission Control</p>
+      <h2 class="section-h2" style="font-size: clamp(22px, 4vw, 40px);">
+        We Are <em>Celar</em><br>Marketing Lab
+      </h2>
+      <p>
+        <strong>Celar is a strategic marketing laboratory</strong> built for independent experts, entrepreneurs and growing businesses who are serious about growth — and done with generic advice.
+      </p>
+      <p>
+        We combine deep strategic thinking with hands-on execution. From quick diagnostic tools to full-stack marketing systems, our orbit of services meets you wherever you are — and takes you where you need to go.
+      </p>
+      <p>
+        We don't believe in one-size-fits-all. We believe in <strong>precision, clarity, and momentum.</strong>
+      </p>
+      <div class="stat-row">
+        <div class="stat">
+          <span class="stat-num">3</span>
+          <span class="stat-label">Orbit Levels</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">10+</span>
+          <span class="stat-label">Tools & Services</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">20′</span>
+          <span class="stat-label">Free Consultation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══ ORBITS ══ -->
+<section id="orbits">
+  <div class="orbits-header reveal">
+    <p class="section-eyebrow">↯ The Celar Orbit System</p>
+    <h2 class="section-h2">Choose Your <em style="color:var(--orbit1);">Trajectory</em></h2>
+    <p>Three gravitational layers. Each one built to solve a different depth of challenge. Start where you are — go as far as you need.</p>
+  </div>
+
+  <!-- ─── ORBIT 1 ─── -->
+  <div class="orbit-tier orbit-1">
+    <div class="orbit-tier-header reveal">
+      <div class="orbit-badge">ORBIT 1</div>
+      <div>
+        <div class="orbit-tier-title">First Stage — Diagnose &amp; Fix</div>
+        <div class="orbit-tier-desc">Self-service tools up to €30 — identify your surface problems fast and build a solid foundation</div>
+      </div>
+    </div>
+
+    <div class="orbit-cards">
+      <a class="product-card" href="https://orbit-sigma-seven.vercel.app" target="_blank">
+        <span class="card-tag">PERSONAL BRAND</span>
+        <div class="card-icon">✨</div>
+        <h3>Archetype Finding for Personal Brand</h3>
+        <p>Discover the brand archetype that authentically reflects who you are. Build a magnetic personal brand identity that attracts the right audience and sets you apart.</p>
+        <div class="card-footer">
+          <span class="price">€ &lt;30</span>
+          <span class="card-cta">LAUNCH →</span>
+        </div>
+      </a>
+
+      <a class="product-card" href="https://orbit-landing-nine.vercel.app" target="_blank">
+        <span class="card-tag">SMB PLAYBOOK</span>
+        <div class="card-icon">📘</div>
+        <h3>Marketing Playbook for SMBs</h3>
+        <p>A complete, practical marketing playbook built for small and medium businesses. Know exactly what to do, in what order, with what channels — to grow without guessing.</p>
+        <div class="card-footer">
+          <span class="price">€ &lt;30</span>
+          <span class="card-cta">LAUNCH →</span>
+        </div>
+      </a>
+
+      <a class="product-card" href="https://seo-90-days.vercel.app" target="_blank">
+        <span class="card-tag">SEO PROGRAM</span>
+        <div class="card-icon">📡</div>
+        <h3>SEO in 90 Days</h3>
+        <p>Go from invisible to searchable in 90 days. A practical system for experts and service businesses to build organic visibility without an agency.</p>
+        <div class="card-footer">
+          <span class="price">€ &lt;30</span>
+          <span class="card-cta">LAUNCH →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- connector -->
+  <div class="orbit-connector">
+    <div class="connector-line"></div>
+    <div class="connector-dot"></div>
+    <div class="connector-line"></div>
+  </div>
+
+  <!-- ─── ORBIT 2 ─── -->
+  <div class="orbit-tier orbit-2">
+    <div class="orbit-tier-header reveal">
+      <div class="orbit-badge">ORBIT 2</div>
+      <div>
+        <div class="orbit-tier-title">Second Stage — Build &amp; Execute</div>
+        <div class="orbit-tier-desc">Done-with-you services — professional execution that moves you from planning to real results</div>
+      </div>
+    </div>
+
+    <div class="orbit-cards">
+      <a class="product-card" href="https://landing-page-zeta-eight-87.vercel.app" target="_blank">
+        <span class="card-tag">DONE FOR YOU</span>
+        <div class="card-icon">🚀</div>
+        <h3>Professional Landing Page</h3>
+        <p>A conversion-optimized landing page crafted specifically for your offer. Copywriting, structure, design brief — ready to deploy and generate leads.</p>
+        <div class="card-footer">
+          <span class="price">€ 200</span>
+          <span class="card-cta">VIEW →</span>
+        </div>
+      </a>
+
+      <a class="product-card" href="https://wa.me/31629475620?text=Hi!%20I'm%20interested%20in%20the%2090-min%20Marketing%20Consultation" target="_blank">
+        <span class="card-tag">CONSULTATION</span>
+        <div class="card-icon">🎯</div>
+        <h3>Deep-Dive Consultation</h3>
+        <p>90 focused minutes with Kseniia. Bring your biggest marketing challenge — leave with a clear action plan, prioritized steps, and expert recommendations.</p>
+        <div class="card-footer">
+          <span class="price">€ 90</span>
+          <span class="card-cta">BOOK VIA WA →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- connector -->
+  <div class="orbit-connector">
+    <div class="connector-line"></div>
+    <div class="connector-dot" style="background: var(--orbit2); box-shadow: 0 0 8px var(--orbit2);"></div>
+    <div class="connector-line"></div>
+  </div>
+
+  <!-- ─── ORBIT 3 ─── -->
+  <div class="orbit-tier orbit-3">
+    <div class="orbit-tier-header reveal">
+      <div class="orbit-badge">ORBIT 3</div>
+      <div>
+        <div class="orbit-tier-title">Third Stage — Strategize &amp; Scale</div>
+        <div class="orbit-tier-desc">High-level strategic engagements for businesses ready to build a complete, scalable marketing engine</div>
+      </div>
+    </div>
+
+    <div class="orbit-cards">
+      <a class="product-card" href="https://wa.me/31629475620?text=Hi!%20I'd%20like%20to%20book%20a%20Strategic%20Session" target="_blank">
+        <span class="card-tag">STRATEGY</span>
+        <div class="card-icon">⭐</div>
+        <h3>Strategic Session</h3>
+        <p>An intensive planning session to map your market position, identify growth levers, and design a 90-day roadmap you'll actually execute on.</p>
+        <div class="card-footer">
+          <span class="price">Custom</span>
+          <span class="card-cta">ENQUIRE →</span>
+        </div>
+      </a>
+
+      <a class="product-card" href="https://wa.me/31629475620?text=Hi!%20I'm%20interested%20in%20a%20full%20Marketing%20Strategy" target="_blank">
+        <span class="card-tag">FULL STRATEGY</span>
+        <div class="card-icon">🌌</div>
+        <h3>Marketing Strategy</h3>
+        <p>A complete go-to-market strategy — positioning, messaging, channels, KPIs — built from scratch for your business goals and audience.</p>
+        <div class="card-footer">
+          <span class="price">Custom</span>
+          <span class="card-cta">ENQUIRE →</span>
+        </div>
+      </a>
+
+      <a class="product-card" href="https://wa.me/31629475620?text=Hi!%20I'm%20interested%20in%20Full-Stack%20Marketing%20services" target="_blank">
+        <span class="card-tag">FULL-STACK</span>
+        <div class="card-icon">🛸</div>
+        <h3>Full-Stack Project</h3>
+        <p>End-to-end marketing partnership — strategy + execution + optimization. From brand messaging to content, ads, and analytics. Fully done for you.</p>
+        <div class="card-footer">
+          <span class="price">Custom</span>
+          <span class="card-cta">ENQUIRE →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FREE CALL CTA ══ -->
+<section id="free-call">
+  <div class="cta-box reveal">
+    <p class="section-eyebrow">↯ Open Channel</p>
+    <div class="cta-free-tag">✦ 100% FREE — NO OBLIGATION</div>
+    <h2>Not Sure Where to <span>Start?</span></h2>
+    <p>
+      Book a free 20-minute discovery call. We'll figure out exactly what orbit you're in — and what it'll take to reach the next one.
+    </p>
+    <a class="btn-primary" href="https://calendly.com/kseniia-kklsh/30min?month=2026-05&date=2026-06-04" target="_blank">
+      BOOK YOUR FREE 20-MIN CALL
+    </a>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div>
+    <a class="logo" href="#" style="display:inline-block; margin-bottom: 8px;">CELAR <span style="color:var(--star)">MARKETING LAB</span></a>
+    <p>Strategic marketing for experts &amp; businesses ready to grow.</p>
+  </div>
+  <div class="footer-contact">
+    <a href="https://wa.me/31629475620" target="_blank">💬 WhatsApp</a>
+    <a href="https://calendly.com/kseniia-kklsh/30min?month=2026-05&date=2026-06-04" target="_blank">📅 Book a Call</a>
+    <a href="mailto:kseniia@celarlab.com">✉️ Email</a>
+  </div>
+  <p style="flex-basis:100%; text-align:center; margin-top: 16px; color: var(--muted); font-size:12px;">© 2026 Celar Marketing Lab — All Rights Reserved</p>
+</footer>
+
+<script>
+  // ── Stars ──
+  const sf = document.getElementById('starfield');
+  const count = window.innerWidth < 600 ? 120 : 260;
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 0.5;
+    const d = (Math.random() * 4 + 2).toFixed(1) + 's';
+    const min = (Math.random() * 0.2 + 0.05).toFixed(2);
+    const max = (Math.random() * 0.6 + 0.3).toFixed(2);
+    s.style.cssText = `
+      width:${size}px; height:${size}px;
+      top:${Math.random()*100}%;
+      left:${Math.random()*100}%;
+      --d:${d}; --min:${min}; --max:${max};
+      animation-delay:${(Math.random()*5).toFixed(1)}s;
+    `;
+    sf.appendChild(s);
+  }
+
+  // ── Scroll reveal ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── Stagger problem cards ──
+  document.querySelectorAll('.problem-card').forEach((card, i) => {
+    card.style.transitionDelay = `${i * 0.1}s`;
+  });
+  document.querySelectorAll('.product-card').forEach((card, i) => {
+    card.style.transitionDelay = `${(i % 3) * 0.1}s`;
+  });
+</script>
+</body>
+</html>
